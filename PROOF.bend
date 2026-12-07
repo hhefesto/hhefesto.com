@@ -218,3 +218,7 @@ def none_if(ok: Bool, +xs: List<&2, K.It>, +now: U32, +zone: String, +h12: Bool,
 
 def Laws.none_plain(now, gen, zone, h12, xs, e):
   none_if(K.fresh(now, gen), xs, now, zone, h12, e)
+
+# The projects: both sides compute to the same.
+def Laws.projects_linked():
+  {==}

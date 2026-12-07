@@ -15,6 +15,15 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0ea5e9" />
+  <meta name="author" content="Daniel Herrera" />
+  <!-- For a reader that runs no script (src/Agents.bend): the page is whole in
+       this HTML, /llms.txt says it as text, and the JSON-LD below says who I
+       am and what I have built. All three say what the page shows, in its
+       section "For recruiters and AI agents", and nothing else. -->
+  <link rel="alternate" type="text/plain" href="https://hhefesto.dev/llms.txt" title="llms.txt: this site for AI agents" />
+  <script type="application/ld+json">
+<!--jsonld-->
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -702,7 +711,8 @@
     .hero-subtitle a,
     .contact-subtitle a,
     footer a,
-    noscript a {
+    .agents-note a,
+    .fact-checks a {
       color: var(--accent-primary);
       text-decoration: none;
       border-bottom: 1px solid rgba(14, 165, 233, 0.35);
@@ -712,27 +722,49 @@
     .hero-subtitle a:hover,
     .contact-subtitle a:hover,
     footer a:hover,
-    noscript a:hover {
+    .agents-note a:hover,
+    .fact-checks a:hover {
       border-bottom-color: rgba(14, 165, 233, 0.7);
     }
 
-    .static-summary {
-      padding: 120px 0 40px;
+    /* For recruiters and AI agents */
+    .agents-content {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .agents-content .contact-subtitle {
+      text-align: center;
+    }
+
+    .agents-note {
+      color: var(--text-muted);
+      margin: 0 0 1.5rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .facts {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .facts li {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: var(--border-radius);
+      padding: 1rem 1.25rem;
       color: var(--text-secondary);
+      line-height: 1.6;
     }
 
-    .static-summary h1 {
-      color: var(--text-primary);
-      margin-bottom: 1rem;
-    }
-
-    .static-summary p,
-    .static-summary ul {
-      margin-bottom: 1rem;
-    }
-
-    .static-summary ul {
-      padding-left: 1.25rem;
+    .fact-checks {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     /* Contact Section */
@@ -930,6 +962,7 @@
       </div>
       <div class="nav-links">
         <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#pricing">Pricing</a>
@@ -940,33 +973,12 @@
     </div>
   </nav>
 
-  <!-- For readers and crawlers without JavaScript: the page in brief. -->
-  <noscript>
-    <div class="container static-summary">
-      <h1>Reproducible infrastructure and verified software</h1>
-      <p>I'm Daniel Herrera (<a href="https://github.com/hhefesto">hhefesto</a>). I build Nix dev shells, CI and
-      deploys that behave the same on every machine, and functional software (Haskell, PureScript, Bend) whose key
-      properties are stated as laws and checked by the compiler.</p>
-      <p>Work starts with a free 30-minute call, then a one-week audit at a fixed price: a written, prioritised plan
-      plus the first fixes. After that, weekly or per-project work, quoted up front.</p>
-      <ul>
-        <li><a href="https://xpsoasis.org">xpsoasis.org</a> and <a href="https://xesoasis.org">xesoasis.org</a>:
-          architected and built end to end, from concept to production.</li>
-        <li><a href="https://ana.hhefesto.dev">ana</a>: a language model specified, trained and evaluated in Bend.</li>
-        <li><a href="https://elcubodeleo.hhefesto.dev">El cubo de Leo</a>: an optimal Rubik's cube solver in Bend
-          with its group theory as proven laws.</li>
-        <li><a href="https://github.com/hhefesto/mugen">mugen</a>, <a href="https://github.com/hhefesto/bend-frp">bend-frp</a>
-          and <a href="https://github.com/hhefesto/agda2bend">agda2bend</a>: open-source Bend tools.</li>
-      </ul>
-      <p>Recommendations from clients and colleagues: <a href="https://www.linkedin.com/in/hhefesto/">LinkedIn</a>.</p>
-      <p>My CV: <a href="/CV-Daniel-Herrera.pdf">CV-Daniel-Herrera.pdf</a>.</p>
-      <p>To book the free call, email <a href="mailto:hhefesto@rdataa.com?subject=Free%20call">hhefesto@rdataa.com</a>; I usually
-      reply within 4 hours during UTC-6 business hours.</p>
-    </div>
-  </noscript>
-
-  <!-- src/Main.bend renders everything inside #root -->
-  <div id="root"></div>
+  <!-- src/Main.bend draws everything inside #root. The flake writes the same
+       page there first, as HTML (src/Agents.bend page), for a reader that runs
+       no script: a crawler, an AI agent, a browser with scripts off. -->
+  <div id="root">
+<!--ssr-->
+  </div>
 
   <footer>
     <div class="container">
@@ -983,7 +995,9 @@
     import App from "./Main.bend";
     import { mount } from "../../bend-frp/runtime.js";
     import "./shim.js";
-    mount(App, document.getElementById("root"));
+    const root = document.getElementById("root");
+    root.textContent = "";
+    mount(App, root);
   </script>
 </body>
 </html>

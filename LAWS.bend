@@ -9,6 +9,7 @@
 
 import Base
 import ./src/Book.bend as K
+import ./src/Projects.bend as Pj
 
 # Grouping by day neither loses, adds nor reorders a slot.
 law group_flat:
@@ -57,3 +58,9 @@ law none_plain:
   for +xs: List<&2, K.It>
   for e: {K.upcoming(xs, now) == Nil{} : List<&2, K.It>}
   {K.offer(now, gen, zone, h12, xs) == K.Plain{} : K.Offer}
+
+# What the page shows of my work (src/Projects.bend), which /llms.txt and the
+# page's JSON-LD repeat: every project has a name, says what it is and has a
+# link, and every link is https.
+law projects_linked:
+  {Pj.linked(Pj.all()) == True{} : Bool}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# For AI agents: https://hhefesto.dev/llms.txt says this site as text
+Sitemap: https://hhefesto.dev/sitemap.xml

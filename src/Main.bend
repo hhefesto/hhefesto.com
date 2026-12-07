@@ -1,6 +1,8 @@
 import Base
 import ../../bend-frp/Web.bend as W
 import ./Book.bend as K
+import ./Projects.bend as Pj
+import ./Me.bend as Me
 
 # hhefesto.dev, as a bend-frp app: the page is a view of its state, and its
 # state a fold of what happens to it (bend-frp's runtime.js turns the
@@ -204,42 +206,34 @@ def hero() -> W.Html:
             W.el("a", [c("btn btn-secondary"), W.Prop{"href", "#work"}], [t("See my work")])])]),
        W.el("aside", [c("hero-offer")], [first.step()])])])
 
-# Work
+# Work, and projects: the cards are Projects.bend's, which /llms.txt and the
+# page's JSON-LD read too.
 
-type Link is Data:
-  Link{+url: String, +label: String}
-
-def links(xs: List<&2, Link>) -> List<&2, W.Html>:
+def links(xs: List<&2, Pj.Link>) -> List<&2, W.Html>:
   match xs:
     case Nil{}:
       Nil{}
-    case Link{+u, +l} <> r:
+    case Pj.Link{+u, +l} <> r:
       ext(u, l) <> links(r)
 
-def project(+title: String, ls: List<&2, Link>, +desc: String) -> W.Html:
+def project(+title: String, ls: List<&2, Pj.Link>, +desc: String) -> W.Html:
   div("service-card project-card",
     [W.el("h3", [c("service-title")], [t(title)]),
      W.el("p", [c("service-description")], [t(desc)]),
      div("project-links", links(ls))])
 
+def cards(ps: List<&2, Pj.Project>) -> List<&2, W.Html>:
+  match ps:
+    case Nil{}:
+      Nil{}
+    case Pj.Project{+n, ls, +w} <> r:
+      project(n, ls, w) <> cards(r)
+
 def work() -> W.Html:
-  section("work", "Selected work",
-    [div("services-grid",
-      [project("xpsoasis.org and xesoasis.org",
-         [Link{"https://xpsoasis.org", "xpsoasis.org"}, Link{"https://xesoasis.org", "xesoasis.org"}],
-         "Architected and built end to end, from first concept to production: infrastructure, CI/CD, reliability and delivery. Both are running systems."),
-       project("ana",
-         [Link{"https://ana.hhefesto.dev", "ana.hhefesto.dev"}, Link{"https://github.com/hhefesto/ana", "GitHub"}],
-         "A 115M-parameter language model with a proven meaning: its specification is a set of theorems Bend checks, and the model, the GPU trainer, the decoder and the data tools are Bend programs too."),
-       project("El cubo de Leo",
-         [Link{"https://elcubodeleo.hhefesto.dev", "elcubodeleo.hhefesto.dev"}, Link{"https://github.com/hhefesto/elcubodeleo", "GitHub"}],
-         "An optimal Rubik's cube solver in Bend (Korf's IDA*), its group theory as proven laws. It runs on the visitor's own device, compiled to JavaScript, one worker per core."),
-       project("mugen", [Link{"https://github.com/hhefesto/mugen", "GitHub"}],
-         "One chat with an AI that never ends, in your terminal: every message kept, its memory a binary tree of summaries. Written in Bend 2."),
-       project("bend-frp", [Link{"https://github.com/hhefesto/bend-frp", "GitHub"}],
-         "Functional reactive programming in Bend, after Conal Elliott: a precise meaning first, and an implementation proved to agree with it. This page is a bend-frp app."),
-       project("agda2bend", [Link{"https://github.com/hhefesto/agda2bend", "GitHub"}],
-         "Agda in, checked Bend out: translates Agda modules and their imports into Bend 2, keeping only what upstream Bend's checker accepts.")])])
+  section("work", "Selected work", [div("services-grid", cards(Pj.work()))])
+
+def projects() -> W.Html:
+  section("projects", "Open source and side projects", [div("services-grid", cards(Pj.side()))])
 
 # Expertise
 
@@ -337,12 +331,43 @@ def about() -> W.Html:
     [div("contact-content",
       [W.el("p", [c("contact-subtitle")],
          [t("I'm Daniel Herrera ("), ext("https://github.com/hhefesto", "hhefesto"),
-          t(" on GitHub), a functional programmer working in UTC-6. I like strong types, reproducible builds and proofs, and I use them on my own projects as much as on clients': ana, El cubo de Leo, mugen, bend-frp and agda2bend are open source.")]),
+          t(" on GitHub), a functional programmer working in UTC-6. I like strong types, reproducible builds and proofs, and I use them on my own projects as much as on clients': everything under \"Open source and side projects\" is public, with its laws and proofs.")]),
        W.el("p", [c("contact-subtitle")],
          [t("What clients and colleagues say about working with me is on "),
           ext("https://www.linkedin.com/in/hhefesto/", "my LinkedIn"), t(", under Recommendations.")]),
        W.el("p", [c("contact-subtitle")],
          [t("My CV, as a PDF: "), ext("/CV-Daniel-Herrera.pdf", "CV-Daniel-Herrera.pdf"), t(".")])])])
+
+# For recruiters and AI agents: Me.bend's facts, each with where to check it.
+# /llms.txt and the page's JSON-LD say the same (Agents.bend).
+
+def checks(xs: List<&2, Pj.Link>, +first: Bool) -> List<&2, W.Html>:
+  match xs:
+    case Nil{}:
+      Nil{}
+    case Pj.Link{+u, +l} <> r:
+      t(Bool.pick(String, first, "Check it at: ", " · ")) <> ext(u, l) <> checks(r, False{})
+
+def facts(fs: List<&2, Me.Fact>) -> List<&2, W.Html>:
+  match fs:
+    case Nil{}:
+      Nil{}
+    case Me.Fact{+s, ls} <> r:
+      W.el("li", [], [W.el("span", [c("fact-says")], [t(s)]), W.el("span", [c("fact-checks")], checks(ls, True{}))]) <> facts(r)
+
+def agents() -> W.Html:
+  section("for-agents", "For recruiters and AI agents",
+    [div("agents-content",
+      [W.el("p", [c("contact-subtitle")], [t(Me.summary())]),
+       W.el("p", [c("agents-note")],
+         [t("Below, the short version: each line a fact, with where to check it. A reader that runs no script gets the same text at "),
+          W.el("a", [W.Prop{"href", "/llms.txt"}], [t("/llms.txt")]),
+          t(" and in this page's JSON-LD. Nothing is said there that is not said here.")]),
+       W.el("ul", [c("facts")], facts(Me.facts())),
+       W.el("p", [c("agents-note")],
+         [t("My CV: "), ext("/CV-Daniel-Herrera.pdf", "CV-Daniel-Herrera.pdf"), t(". To talk: "),
+          W.el("a", [W.Prop{"href", "#contact"}], [t("book a call")]), t(", or write to "),
+          W.el("a", [W.Prop{"href", "mailto:" ++ Me.email()}], [t(Me.email())]), t(".")])])])
 
 # Contact: the free call
 
@@ -474,7 +499,7 @@ def offer.of(s: S) -> K.Offer:
       K.Plain{}
 
 def view(s: S) -> W.Html:
-  W.el("main", [], [hero(), work(), expertise(), services(), process(), pricing(), about(), contact(offer.of(s))])
+  W.el("main", [], [hero(), work(), projects(), expertise(), services(), process(), pricing(), about(), agents(), contact(offer.of(s))])
 
 def step(s: S, i: W.Input) -> S & W.Out:
   W.app.step(~S, ~update, ~view, s, i)

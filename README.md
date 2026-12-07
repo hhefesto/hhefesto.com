@@ -6,13 +6,16 @@ state, and its state a fold of what happens to it.
 
 | file | what it is |
 |---|---|
-| `src/index.html` | the page's head, styles, no-JS summary and footer; it mounts the app |
+| `src/index.html` | the page's head, styles and footer; it mounts the app |
 | `src/Main.bend` | the app: every section of the page, and the free call's slot picker |
+| `src/Projects.bend` | my work and my projects, as data: the page's cards, each with its links |
+| `src/Me.bend` | who I am in ten facts, each with where to check it: the page's section "For recruiters and AI agents" |
+| `src/Agents.bend` | the same for a reader that runs no script: the page as HTML, `/llms.txt`, the page's JSON-LD |
 | `src/Book.bend` | the booking logic: reading the open slots, the visitor's clock, the days, the email |
 | `src/shim.js` | the one thing only the browser knows: its clock and time zone |
 | `LAWS.bend`, `PROOF.bend` | what the booking logic promises, and the proofs |
 | `tests/book.bend` | what the proofs cannot say: dates, times and the email's text, checked against the browser's own `Intl` |
-| `public/` | served as it is: `og.png`, `CNAME`, and `slots.json`, which `horas publish` writes |
+| `public/` | served as it is: `og.png`, `CNAME`, `robots.txt`, `sitemap.xml`, the CV, and `slots.json`, which `horas publish` writes |
 
 ## Building
 
@@ -31,6 +34,25 @@ to this repository (`~/src/bend-frp`), at the commit `flake.lock` names.
 
 Every push runs the same build and the tests on GitHub Actions; a push to
 `master` also deploys `result` to GitHub Pages.
+
+## For a reader that runs no script
+
+An AI agent, a crawler or a recruiter's tool fetches the page and runs
+nothing. So the build writes what the page shows three more ways, all from
+`src/Projects.bend` and `src/Me.bend` (`bend src/Agents.bend page|llms|jsonld`):
+
+- the page itself as HTML inside `#root` (`Main.bend`'s view of its first
+  state), which the page's script then replaces with the same, live;
+- [`/llms.txt`](https://hhefesto.dev/llms.txt): who I am, the facts with
+  where to check each, the work and the projects, how to reach me;
+- JSON-LD in the page's head (schema.org): a `Person`, the site, and the
+  projects as an `ItemList`.
+
+None of them says anything the page does not show in the open (its section
+"For recruiters and AI agents"), and none asks a reader to pick or rank
+anyone: they say what can be checked, and where. `LAWS.bend`'s
+`projects_linked` holds that every project has a name, says what it is and
+has a link, and that every link is https.
 
 ## The free call
 
