@@ -57,7 +57,7 @@ def side() -> List<&2, Project>:
      "Check a drawing's proportions against its reference, on a phone: photograph both, outline the subject on each, and see one outline over the other. Exact arithmetic in Bend, with its laws; photos stay on the device."},
    Project{"mugen",
      [gh("mugen"), at("mugen.hhefesto.dev")],
-     "One chat with an AI that never ends, in your terminal: every message kept, its memory a binary tree of summaries; it runs tools, starts subagents and works toward a goal. Victor Taelin's UniiChat, written in Bend 2."},
+     "One chat with an AI that never ends, in your terminal: every message kept, its memory a binary tree of summaries; it runs tools, starts subagents and works toward a goal. Written in Bend 2."},
    Project{"bend-frp",
      [gh("bend-frp")],
      "Functional reactive programming in Bend, after Conal Elliott: a precise meaning first, and an implementation proved to agree with it. This page is a bend-frp app."},

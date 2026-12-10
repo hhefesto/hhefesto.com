@@ -61,7 +61,7 @@ def facts() -> List<&2, Fact>:
      [Pj.at("ana.hhefesto.dev"), Pj.at("elcubodeleo.hhefesto.dev"), Pj.gh("bend-frp"), Pj.gh("hhefesto.com")]},
    Fact{"GPU software: ana, a 115-million-parameter language model with a CUDA/cuBLAS training backend, shipped to rented GPUs as prebuilt Nix closures so that nothing compiles on paid time.",
      [Pj.at("ana.hhefesto.dev"), Pj.gh("ana"), cv.link()]},
-   Fact{"Agentic engineering: mugen, an AI agent harness he wrote in Bend 2 after Victor Taelin's UniiChat (tools, subagents, goals, a memory that never ends); bendbis and Telomare from its laws, where a model builds an implementation from laws alone and proofs and hidden tests judge it.",
+   Fact{"Agentic engineering: mugen, an AI agent harness he wrote in Bend 2 (tools, subagents, goals, a memory that never ends); bendbis and Telomare from its laws, where a model builds an implementation from laws alone and proofs and hidden tests judge it.",
      [Pj.gh("mugen"), Pj.at("bendbis.hhefesto.dev"), Pj.at("telomare-laws.hhefesto.dev")]},
    Fact{"Mathematics: third place at the Concurso Interuniversitario Iberoamericano de Matemáticas (2013), honorable mention at the Mexican National Mathematics Olympiad, three ACM-ICPC regionals; Computer Engineering and Applied Mathematics at ITAM.",
      [cv.link()]},
